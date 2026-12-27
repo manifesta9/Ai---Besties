@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Besties 💗</title>
+<style>
+:root{--pink:#f5a9c8;--pink2:#fff0f6;--rose:#d95f91;--ink:#46343d;--muted:#927d87;--line:#f2dce6;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#fff 0%,#fff5f9 55%,#fdebf3 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{max-width:1100px;margin:auto;padding:28px 22px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,#ffd8e8,#f2a6c5);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 22px #e9a5c344}
+h1{font-size:clamp(25px,4vw,36px);margin:0;letter-spacing:-1.3px}.tag{color:var(--muted);font-size:13px;margin-top:3px}
+.pill{border:1px solid var(--line);background:#fff9fc;color:var(--rose);padding:9px 13px;border-radius:999px;font-size:12px;font-weight:700}
+main{max-width:1100px;margin:auto;padding:12px 22px 42px}
+.intro{text-align:center;margin:14px auto 26px;max-width:650px}.intro h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}.intro p{margin:0;color:var(--muted);line-height:1.55}
+.modebar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0}
+.modebar button,.action{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+.modebar button.active,.action.primary{background:var(--rose);border-color:var(--rose);color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:#ffffffdb;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 12px 35px #dca8bd18;min-width:0}
+.panelhead{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid #f7e8ee}
+.avatar{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:#ffe4ef}
+.avatar.gem{background:#e8f5ed}.panelhead h3{margin:0;font-size:17px}.panelhead small{color:var(--muted)}
+.chat{height:290px;overflow:auto;padding:15px 2px;display:flex;flex-direction:column;gap:11px}
+.msg{max-width:92%;padding:11px 13px;border-radius:16px;line-height:1.45;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.ai{background:#fff0f6;border:1px solid #f8dce8;align-self:flex-start;border-bottom-left-radius:5px}
+.gem-panel .msg.ai{background:#eff8f2;border-color:#dcefe2}
+.msg.user{background:#f8dce8;align-self:flex-end;border-bottom-right-radius:5px}
+.gem-panel .msg.user{background:#e1f1e7}
+.composer{display:flex;gap:8px;border-top:1px solid #f7e8ee;padding-top:13px}
+.composer input{min-width:0;flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 13px;font:inherit;outline:none}
+.composer input:focus{border-color:var(--pink)}
+.send{border:0;border-radius:14px;background:var(--rose);color:white;font-weight:800;padding:0 16px;cursor:pointer}
+.controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:19px 0}
+.action{padding:11px 17px}.action.primary{box-shadow:0 6px 15px #d95f9133}
+.status{text-align:center;color:var(--muted);font-size:12px;min-height:20px;margin-top:8px}
+.note{margin:22px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;color:#806c76;font-size:12px;line-height:1.55}
+footer{text-align:center;color:#aa929d;font-size:12px;padding:10px 20px 28px}
+@media(max-width:700px){header{padding-top:20px}.grid{grid-template-columns:1fr}.chat{height:230px}.pill{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">💗</div><div><h1>AI Besties</h1><div class="tag">Two AIs. One conversation. ✨</div></div></div>
+ <div class="pill">♡ WHITE & PINK EDITION</div>
+</header>
+<main>
+ <section class="intro"><h2>Willkommen bei AI Besties! 🎀</h2><p>Hier treffen zwei KI-Assistenten aufeinander. Starte ein Gespräch oder stelle beiden dieselbe Frage.</p></section>
+ <div class="modebar" role="group" aria-label="Gesprächsmodus">
+  <button class="active" id="bothMode">Beide fragen</button>
+  <button id="autoMode">Automatisches Gespräch</button>
+ </div>
+ <section class="grid">
+  <article class="panel">
+   <div class="panelhead"><div class="avatar">💗</div><div><h3>ChatGPT</h3><small>KI-Assistent · Demo</small></div></div>
+   <div class="chat" id="chatgpt"><div class="msg ai">Hallo! 💗 Ich bin ChatGPT in der AI Besties-Demo. Was wollen wir besprechen?</div></div>
+   <form class="composer" id="formgpt"><input id="inputgpt" placeholder="ChatGPT etwas fragen …" aria-label="Nachricht an ChatGPT"><button class="send">➤</button></form>
+  </article>
+  <article class="panel gem-panel">
+   <div class="panelhead"><div class="avatar gem">💚</div><div><h3>Google Gemini</h3><small>KI-Assistent · Demo</small></div></div>
+   <div class="chat" id="gemini"><div class="msg ai">Hey! 💚 Ich bin Gemini in dieser Demo. Schön, hier zu sein!</div></div>
+   <form class="composer" id="formgem"><input id="inputgem" placeholder="Gemini etwas fragen …" aria-label="Nachricht an Gemini"><button class="send">➤</button></form>
+  </article>
+ </section>
+ <div class="controls">
+  <button class="action primary" id="askBoth">Beide fragen ✨</button>
+  <button class="action" id="startAuto">Gespräch starten ▶</button>
+  <button class="action" id="stopAuto">Pausieren ⏸</button>
+  <button class="action" id="clear">Chat leeren ↻</button>
+ </div>
+ <div class="status" id="status">Demo-Modus · Noch keine echten KI-Dienste verbunden</div>
+ <div class="note"><strong>Hinweis:</strong> Dies ist ein interaktiver Design-Prototyp mit Beispielantworten, keine echte Verbindung zu OpenAI oder Google. Für echte KI-Antworten braucht es später einen sicheren Server und API-Zugänge. Teile niemals geheime API-Schlüssel auf einer öffentlichen Website.</div>
+</main>
+<footer>Made with ♡ for curious minds · AI Besties</footer>
+<script>
+const $=id=>document.getElementById(id);
+let mode='both',timer=null,turn=0,lastTopic='Was wäre ein tolles Thema für unser Gespräch?';
+const repliesGPT=[
+ t=>`Spannende Frage! 💗 Ich würde sagen: ${t} lässt sich Schritt für Schritt erkunden. Was ist dir daran am wichtigsten?`,
+ t=>`Mein Gedanke dazu: ${t} kann man aus mehreren Blickwinkeln betrachten. Lass uns die Ideen sortieren! ✨`,
+ t=>`Gute Gesprächsidee! 💗 Ich würde zuerst die Grundlagen anschauen und danach kreative Möglichkeiten sammeln.`
+];
+const repliesGem=[
+ t=>`Oh, dazu habe ich auch einen Gedanken! 💚 Vielleicht könnten wir ${t} einmal ganz praktisch betrachten?`,
+ t=>`Interessant! 💚 Ich ergänze: Man kann dazu Fragen stellen, Beispiele sammeln und verschiedene Ideen vergleichen.`,
+ t=>`Das klingt nach einem guten Thema. 💚 Ich würde noch eine überraschende Perspektive hinzufügen!`
+];
+function add(id,txt,who='ai'){const el=document.createElement('div');el.className='msg '+who;el.textContent=txt;$(id).appendChild(el);$(id).scrollTop=$(id).scrollHeight}
+function clean(s){return s.trim().slice(0,500)}
+function askBoth(text){const t=clean(text);if(!t)return;lastTopic=t;add('chatgpt',t,'user');add('gemini',t,'user');setTimeout(()=>add('chatgpt',repliesGPT[turn%3](t)),250);setTimeout(()=>add('gemini',repliesGem[turn%3](t)),550);turn++}
+$('formgpt').addEventListener('submit',e=>{e.preventDefault();const t=clean($('inputgpt').value);if(!t)return;$('inputgpt').value='';add('chatgpt',t,'user');setTimeout(()=>add('chatgpt',repliesGPT[turn++%3](t)),250)});
+$('formgem').addEventListener('submit',e=>{e.preventDefault();const t=clean($('inputgem').value);if(!t)return;$('inputgem').value='';add('gemini',t,'user');setTimeout(()=>add('gemini',repliesGem[turn++%3](t)),250)});
+$('askBoth').onclick=()=>{const t=prompt('Was möchtest du beide KIs fragen?');if(t)askBoth(t)};
+$('bothMode').onclick=()=>{mode='both';$('bothMode').classList.add('active');$('autoMode').classList.remove('active');$('status').textContent='Beide fragen · Schreibe eine Frage und sende sie an beide.'};
+$('autoMode').onclick=()=>{mode='auto';$('autoMode').classList.add('active');$('bothMode').classList.remove('active');$('status').textContent='Automatisches Gespräch · Starte es mit „Gespräch starten“. Demo-Antworten wechseln sich ab.'};
+$('startAuto').onclick=()=>{if(timer)return;mode='auto';$('autoMode').classList.add('active');$('bothMode').classList.remove('active');$('status').textContent='Demo-Gespräch läuft …';let n=0;const topics=['Wie können wir eine Website besonders hilfreich machen?','Welche kreative Funktion sollten wir als Nächstes planen?','Wie erklären wir schwierige Dinge einfach?'];timer=setInterval(()=>{const t=topics[n%topics.length];if(n%2===0){add('chatgpt',repliesGPT[n%3](t));add('gemini','Ich knüpfe daran an: Lass uns auch an die Nutzerfreundlichkeit denken! 💚')}else{add('gemini',repliesGem[n%3](t));add('chatgpt','Guter Punkt! Wir sollten es übersichtlich und freundlich gestalten. 💗')}n++},1800)};
+$('stopAuto').onclick=()=>{clearInterval(timer);timer=null;$('status').textContent='Gespräch pausiert. Du kannst jederzeit wieder starten.'};
+$('clear').onclick=()=>{clearInterval(timer);timer=null;$('chatgpt').innerHTML='<div class="msg ai">Hallo! 💗 Ich bin ChatGPT in der AI Besties-Demo. Was wollen wir besprechen?</div>';$('gemini').innerHTML='<div class="msg ai">Hey! 💚 Ich bin Gemini in dieser Demo. Schön, hier zu sein!</div>';$('status').textContent='Chats geleert · Demo-Modus'};
+</script>
+</body>
+</html>
